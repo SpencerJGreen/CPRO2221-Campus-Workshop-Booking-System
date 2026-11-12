@@ -20,24 +20,29 @@ public class Workshop {
     private String presenter;
 
     @Column(name = "duration_minutes", nullable=false)
-    private Integer DurationMinutes;
+    private Integer durationMinutes;
+
+    @Column(nullable = false)
+    private Integer capacity;
 
     public Workshop() {
     }
 
-    public Workshop(Long id, String title, String category, String presenter, Integer durationMinutes) {
+    public Workshop(Long id, String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
         this.id = id;
         this.title = title;
         this.category = category;
         this.presenter = presenter;
-        DurationMinutes = durationMinutes;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
     }
 
-    public Workshop(String title, String category, String presenter, Integer durationMinutes) {
+    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
-        DurationMinutes = durationMinutes;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
     }
 
     public Long getId() {
@@ -73,11 +78,19 @@ public class Workshop {
     }
 
     public Integer getDurationMinutes() {
-        return DurationMinutes;
+        return durationMinutes;
     }
 
     public void setDurationMinutes(Integer durationMinutes) {
-        DurationMinutes = durationMinutes;
+        this.durationMinutes = durationMinutes;
+    }
+
+    public Integer getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(Integer capacity) {
+        this.capacity = capacity;
     }
 }
 
