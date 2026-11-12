@@ -1,5 +1,7 @@
 package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
-public interface WorkshopRepository extends JpaRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface WorkshopRepository extends JpaRepository<Workshop, Long> {
 
 }
