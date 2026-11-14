@@ -13,10 +13,10 @@ import java.util.List;
 public class WorkshopService {
     private final WorkshopRepository workshopRepository;
 
-    public workshopService(WorkshopRepository workshopRepository) { this.workshopRepository = workshopRepository; }
-
+    public WorkshopService(WorkshopRepository workshopRepository) { this.workshopRepository = workshopRepository; }
 
     //add
+    @Transactional
     public WorkshopResponse add(WorkshopRequest request) {
         Workshop workshop = new Workshop(request.title(),
                 request.category(),
@@ -40,6 +40,28 @@ public class WorkshopService {
     }
 
     //findbycategory
-    //upodate
+    public List<WorkshopResponse> findByCategory(String category) {
+        return workshopRepository.findByCategoryIgnoreCaseOrderByTitleAsc(category).stream()
+                .map(WorkshopResponse::from)
+                .toList();
+    }
+
+    //update
+    public WorkshopResponse update(long id, WorkshopRequest request) {
+        Workshop workshop = workshopRepository.findById(id).orElse(null);
+        if (workshop == null) {
+            return null;
+        }
+        workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
+        return WorkshopResponse.from(workshop);
+    }
+
     //delete
+    public boolean delete(long id) {
+        if (!workshopRepository.existsById(id)) {
+            return false;
+        }
+        workshopRepository.deleteById(id);
+        return true;
+    }
 }

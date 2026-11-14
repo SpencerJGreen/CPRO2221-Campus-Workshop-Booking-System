@@ -45,13 +45,19 @@ public class Workshop {
         this.capacity = capacity;
     }
 
+    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+        this.title = title;
+        this.category = category;
+        this.presenter = presenter;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+    }
+
     public Long getId() {
         return id;
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
 
     public String getTitle() {
         return title;
