@@ -47,6 +47,7 @@ public class WorkshopService {
     }
 
     //update
+    @Transactional
     public WorkshopResponse update(long id, WorkshopRequest request) {
         Workshop workshop = workshopRepository.findById(id).orElse(null);
         if (workshop == null) {
@@ -57,6 +58,7 @@ public class WorkshopService {
     }
 
     //delete
+    @Transactional
     public boolean delete(long id) {
         if (!workshopRepository.existsById(id)) {
             return false;
