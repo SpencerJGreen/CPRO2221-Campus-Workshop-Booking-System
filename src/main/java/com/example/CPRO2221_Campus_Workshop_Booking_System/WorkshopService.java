@@ -53,7 +53,11 @@ public class WorkshopService {
         if (workshop == null) {
             return null;
         }
-        workshop.changeDetails(request.title(), request.category(), request.presenter(), request.durationMinutes(), request.capacity());
+        workshop.changeDetails(request.title(),
+                request.category(),
+                request.presenter(),
+                request.durationMinutes(),
+                request.capacity());
         return WorkshopResponse.from(workshop);
     }
 

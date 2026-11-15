@@ -1,7 +1,14 @@
 package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
-public record WorkshopResponse(Long id, String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+// Creates a Data Transfer Object Response record
+public record WorkshopResponse(Long id,
+                               String title,
+                               String category,
+                               String presenter,
+                               Integer durationMinutes,
+                               Integer capacity) {
 
+    // Create a Data Transfer Object based off the database's response
     public static WorkshopResponse from(Workshop workshop){
         return new WorkshopResponse(workshop.getId(),
                 workshop.getTitle(),
