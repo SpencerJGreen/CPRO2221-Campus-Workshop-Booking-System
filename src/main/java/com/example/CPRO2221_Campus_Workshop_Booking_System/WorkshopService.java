@@ -15,7 +15,7 @@ public class WorkshopService {
 
     public WorkshopService(WorkshopRepository workshopRepository) { this.workshopRepository = workshopRepository; }
 
-    //add
+    // Adding workshop (ID's are auto-generated) returns workshop in WorkshopResponse format
     @Transactional
     public WorkshopResponse add(WorkshopRequest request) {
         Workshop workshop = new Workshop(request.title(),
@@ -26,27 +26,27 @@ public class WorkshopService {
         return WorkshopResponse.from(workshopRepository.save(workshop));
     }
 
-    //findall
+    // Returns a list of all workshops in WorkshopResponse format
     public List<WorkshopResponse> findAll() {
         return workshopRepository.findAll(Sort.by("id")).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
-    //findbyid
+    // Returns a workshop in WorkshopResponse format identified by ID, or null if there is no match,
     public WorkshopResponse findById(long id) {
         return workshopRepository.findById(id)
                 .map(WorkshopResponse::from)
                 .orElse(null);
     }
 
-    //findbycategory
+    // Returns a list of workshops matching category, ordered by title Ascending in WorkshopResponse format.
     public List<WorkshopResponse> findByCategory(String category) {
         return workshopRepository.findByCategoryIgnoreCaseOrderByTitleAsc(category).stream()
                 .map(WorkshopResponse::from)
                 .toList();
     }
 
-    //update
+    //update any workshop by id and returns in WorkshopResponse format, or returns null if the id does not exist.
     @Transactional
     public WorkshopResponse update(long id, WorkshopRequest request) {
         Workshop workshop = workshopRepository.findById(id).orElse(null);
@@ -61,7 +61,7 @@ public class WorkshopService {
         return WorkshopResponse.from(workshop);
     }
 
-    //delete
+    //Deletes a workshop by ID, returns null false if the workshop did not exist.
     @Transactional
     public boolean delete(long id) {
         if (!workshopRepository.existsById(id)) {

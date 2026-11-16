@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("/workshops")
 public class WorkshopController {
     // Initialize workshop service
-    private WorkshopService service;
+    private final WorkshopService service;
 
     // Injection of workshop service
     public WorkshopController(WorkshopService service) {
