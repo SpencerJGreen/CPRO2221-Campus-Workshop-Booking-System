@@ -2,10 +2,12 @@ package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
 import jakarta.persistence.*;
 
+// Declaring class as an entity and specifying a database table to map to this entity.
 @Entity
 @Table(name = "workshop")
 public class Workshop {
 
+//    indicating ID and GeneratedValue for SQL
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -25,17 +27,8 @@ public class Workshop {
     @Column(nullable = false)
     private Integer capacity;
 
-    public Workshop() {
-    }
-
-    public Workshop(Long id, String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
-        this.id = id;
-        this.title = title;
-        this.category = category;
-        this.presenter = presenter;
-        this.durationMinutes = durationMinutes;
-        this.capacity = capacity;
-    }
+//    protected class so only Hibernate can build and fill the fields in an empty object.
+    protected Workshop() { }
 
     public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
         this.title = title;
@@ -57,46 +50,25 @@ public class Workshop {
         return id;
     }
 
-    public void setId(Long id) { this.id = id; }
-
     public String getTitle() {
         return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     public String getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
     public String getPresenter() {
         return presenter;
-    }
-
-    public void setPresenter(String presenter) {
-        this.presenter = presenter;
     }
 
     public Integer getDurationMinutes() {
         return durationMinutes;
     }
 
-    public void setDurationMinutes(Integer durationMinutes) {
-        this.durationMinutes = durationMinutes;
-    }
-
     public Integer getCapacity() {
         return capacity;
     }
 
-    public void setCapacity(Integer capacity) {
-        this.capacity = capacity;
-    }
 }
 
