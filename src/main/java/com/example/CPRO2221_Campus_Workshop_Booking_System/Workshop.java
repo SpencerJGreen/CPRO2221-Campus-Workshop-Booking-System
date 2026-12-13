@@ -2,6 +2,8 @@ package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
 import jakarta.persistence.*;
 
+import java.util.Date;
+
 // Declaring class as an entity and specifying a database table to map to this entity.
 @Entity
 @Table(name = "workshop")
@@ -26,6 +28,9 @@ public class Workshop {
 
     @Column(nullable = false)
     private Integer capacity;
+
+    @Column(name = "start_time", nullable = false)
+    private Date startTime;
 
 //    protected class so only Hibernate can build and fill the fields in an empty object.
     protected Workshop() { }
