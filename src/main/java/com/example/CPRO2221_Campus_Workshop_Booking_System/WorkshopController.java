@@ -8,7 +8,7 @@ import java.util.List;
 
 // Mark as Controller for Spring
 // Maps request mapping for this controller
-@RestController
+// @RestController (Commented out, this controller is replaced by web.WorkshopController)
 @RequestMapping("/workshops")
 public class WorkshopController {
     // Initialize workshop service

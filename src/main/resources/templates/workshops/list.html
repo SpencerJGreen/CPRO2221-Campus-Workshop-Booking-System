@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head lang="en" xmlns:th="http://www.thymeleaf.org"></head>
+<body>
+<!-- <header th:replace="~{shared/layout :: header}"></header> (nav bar for later) -->
+<main>
+    <h1>Workshops</h1>
+    <!-- <div th:replace="~{shared/layout :: alerts}"></div> (error alerts for later) -->
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <!-- <th>Category</th> -->
+                <th>Presenter</th>
+                <!-- <th>Starts</th> (start date for later)
+                <th>Length</th> -->
+            </tr>
+        </thead>
+        <tbody th:each="workshop : ${workshops}">
+            <td th:text="${workshop.title}"></td>
+            <!-- <td th:text="${workshop.category}"></td> -->
+            <td th:text="${workshop.presenter}"></td>
+            <!-- <td th:text="${workshop.start_time}"></td> (start date for later)
+            <td th:text="${workshop.duration_minutes}"></td> -->
+        </tbody>
+    </table>
+    <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
+</main>
+</body>
+</html>
