@@ -5,6 +5,7 @@ import com.example.CPRO2221_Campus_Workshop_Booking_System.user.AppUser;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "booking")
@@ -22,11 +23,11 @@ public class Booking {
     private Workshop workshop;
 
     @Column(name = "booked_at", nullable = false)
-    private LocalDate bookedAt;
+    private LocalDateTime bookedAt;
 
     protected Booking() {}
 
-    public Booking(AppUser appuser, Workshop workshop, LocalDate bookedAt) {
+    public Booking(AppUser appuser, Workshop workshop, LocalDateTime bookedAt) {
         this.appuser = appuser;
         this.workshop = workshop;
         this.bookedAt = bookedAt;
@@ -44,7 +45,7 @@ public class Booking {
         return workshop;
     }
 
-    public LocalDate getBookedAt() {
+    public LocalDateTime getBookedAt() {
         return bookedAt;
     }
 }
