@@ -35,20 +35,22 @@ public class Workshop {
 //    protected class so only Hibernate can build and fill the fields in an empty object.
     protected Workshop() { }
 
-    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity, Date startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 
-    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity) {
+    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity, Date StartTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
         this.durationMinutes = durationMinutes;
         this.capacity = capacity;
+        this.startTime = startTime;
     }
 
     public Long getId() {
@@ -74,6 +76,8 @@ public class Workshop {
     public Integer getCapacity() {
         return capacity;
     }
+
+    public Date getStartTime() {return startTime; }
 
 }
 

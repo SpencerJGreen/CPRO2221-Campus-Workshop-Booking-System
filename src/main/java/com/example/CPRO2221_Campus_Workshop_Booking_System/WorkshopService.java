@@ -22,7 +22,8 @@ public class WorkshopService {
                 request.category(),
                 request.presenter(),
                 request.durationMinutes(),
-                request.capacity());
+                request.capacity(),
+                request.startTime());
         return WorkshopResponse.from(workshopRepository.save(workshop));
     }
 
@@ -57,7 +58,8 @@ public class WorkshopService {
                 request.category(),
                 request.presenter(),
                 request.durationMinutes(),
-                request.capacity());
+                request.capacity(),
+                request.startTime());
         return WorkshopResponse.from(workshop);
     }
 

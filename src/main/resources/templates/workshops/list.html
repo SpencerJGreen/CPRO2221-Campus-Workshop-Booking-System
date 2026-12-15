@@ -10,18 +10,18 @@
         <thead>
             <tr>
                 <th>Title</th>
-                <!-- <th>Category</th> -->
+                <th>Category</th>
                 <th>Presenter</th>
-                <!-- <th>Starts</th> (start date for later)
-                <th>Length</th> -->
+                <th>Starts</th>
+                <th>Length</th>
             </tr>
         </thead>
         <tbody th:each="workshop : ${workshops}">
             <td th:text="${workshop.title}"></td>
-            <!-- <td th:text="${workshop.category}"></td> -->
+            <td th:text="${workshop.category}"></td>
             <td th:text="${workshop.presenter}"></td>
-            <!-- <td th:text="${workshop.start_time}"></td> (start date for later)
-            <td th:text="${workshop.duration_minutes}"></td> -->
+            <td th:text="${workshop.startTime}"></td>
+            <td th:text="${workshop.durationMinutes}"></td>
         </tbody>
     </table>
     <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
