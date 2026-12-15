@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Sign up')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+
+<main>
+    <h1>Create a student account</h1>
+
+    <form th:action="@{/signup}"
+          th:object="${signupForm}" method="post">
+        <label for="name">Name</label>
+        <input id="name" th:field="*{name}"
+               maxlength="100" required>
+        <p th:errors="*{name}"></p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}"
+               maxlength="120" autocomplete="username" required>
+        <p th:errors="*{email}"></p>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" th:field="*{password}"
+               minlength="8" autocomplete="new-password" required>
+        <p th:errors="*{password}"></p>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" th:field="*{confirmPassword}"
+               autocomplete="new-password" required>
+        <p th:errors="*{confirmPassword}"></p>
+
+        <button type="submit">Create Account</button>
+    </form>
+</main>
+</body>
+</html>

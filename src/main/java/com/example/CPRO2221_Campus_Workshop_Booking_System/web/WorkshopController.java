@@ -19,10 +19,10 @@ public class WorkshopController {
 
     }
     // Default page as workshop list
-    @GetMapping("/")
-    public String home() {
-        return "redirect:/workshops";
-    }
+//    @GetMapping("/")
+//    public String home() {
+//        return "redirect:/workshops";
+//    }
 
     @GetMapping("/workshops")
     public String list(Model model) {

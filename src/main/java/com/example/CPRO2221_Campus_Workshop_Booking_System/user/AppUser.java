@@ -2,6 +2,8 @@ package com.example.CPRO2221_Campus_Workshop_Booking_System.user;
 
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "app_user")
@@ -19,13 +21,14 @@ public class AppUser {
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR) // Added so hibernate can locate the role
     @Column(nullable = false)
     private Role role;
 
-    public AppUser(String fullName, String passwordHash, String email, Role role) {
+    public AppUser(String fullName, String email, String passwordHash, Role role) {
         this.fullName = fullName;
-        this.passwordHash = passwordHash;
         this.email = email;
+        this.passwordHash = passwordHash;
         this.role = role;
     }
 
