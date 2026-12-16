@@ -18,14 +18,14 @@
                 <th>test</th>
             </tr>
         </thead>
-        <tbody th:each="workshop : ${workshops}">
+        <tbody th:each="workshop : ${workshops.findAll()}">
             <tr>
                 <td th:text="${workshop.title}"></td>
                 <td th:text="${workshop.category}"></td>
                 <td th:text="${workshop.presenter}"></td>
                 <td th:text="${workshop.startTime}"></td>
                 <td th:text="${workshop.durationMinutes}"></td>
-                <td th:text="${seatsCalc.availableSeats(workshop.id)}"></td>
+                <td th:text="${workshops.getAvailableSeats(workshop.id)}"></td>
                 <td><a th:href="@{/workshops/{id}(id=${workshop.id})}">Details</a></td>
             </tr>
         </tbody>
