@@ -57,10 +57,6 @@ public class WorkshopController {
     public String showWorkshopDetails(@PathVariable("id") Long id, Model model) {
         model.addAttribute("workshop", workshops.findById(id));
         model.addAttribute("seatsCalc", new SeatsCalc());
-
-        if (workshops.getAvailableSeats(id) == 0){
-            model.addAttribute("book", "full");
-        } else if (bookingRepository.existsByWorkshop_IdAndAppUser_Id())
         return "workshops/details";
     }
 }
