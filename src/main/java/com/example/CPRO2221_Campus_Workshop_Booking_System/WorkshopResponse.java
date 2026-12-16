@@ -1,12 +1,15 @@
 package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
+import java.util.Date;
+
 // Creates a Data Transfer Object Response record
 public record WorkshopResponse(Long id,
                                String title,
                                String category,
                                String presenter,
                                Integer durationMinutes,
-                               Integer capacity) {
+                               Integer capacity,
+                               Date startTime) {
 
     // Create a Data Transfer Object based off the database's response
     public static WorkshopResponse from(Workshop workshop){
@@ -15,7 +18,8 @@ public record WorkshopResponse(Long id,
                 workshop.getCategory(),
                 workshop.getPresenter(),
                 workshop.getDurationMinutes(),
-                workshop.getCapacity());
+                workshop.getCapacity(),
+                workshop.getStartTime());
     }
 
 }

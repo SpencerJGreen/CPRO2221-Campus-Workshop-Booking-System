@@ -14,11 +14,11 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @ManyToOne
+    @ManyToOne (fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "student_id", nullable = false)
-    private AppUser appuser;
+    private AppUser appUser;
 
-    @ManyToOne
+    @ManyToOne (fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "workshop_id", nullable = false)
     private Workshop workshop;
 
@@ -27,8 +27,8 @@ public class Booking {
 
     protected Booking() {}
 
-    public Booking(AppUser appuser, Workshop workshop, LocalDateTime bookedAt) {
-        this.appuser = appuser;
+    public Booking(AppUser appUser, Workshop workshop, LocalDateTime bookedAt) {
+        this.appUser = appUser;
         this.workshop = workshop;
         this.bookedAt = bookedAt;
     }
@@ -38,7 +38,7 @@ public class Booking {
     }
 
     public AppUser getAppuser() {
-        return appuser;
+        return appUser;
     }
 
     public Workshop getWorkshop() {

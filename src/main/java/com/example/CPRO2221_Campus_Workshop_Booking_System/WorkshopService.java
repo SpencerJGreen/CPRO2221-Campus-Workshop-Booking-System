@@ -1,5 +1,6 @@
 package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
+import com.example.CPRO2221_Campus_Workshop_Booking_System.booking.BookingRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,8 +13,12 @@ import java.util.List;
 
 public class WorkshopService {
     private final WorkshopRepository workshopRepository;
+    private final BookingRepository bookingRepository;
 
-    public WorkshopService(WorkshopRepository workshopRepository) { this.workshopRepository = workshopRepository; }
+    public WorkshopService(WorkshopRepository workshopRepository, BookingRepository bookingRepository) {
+        this.workshopRepository = workshopRepository;
+        this.bookingRepository = bookingRepository;
+    }
 
     // Adding workshop (ID's are auto-generated) returns workshop in WorkshopResponse format
     @Transactional
@@ -22,7 +27,8 @@ public class WorkshopService {
                 request.category(),
                 request.presenter(),
                 request.durationMinutes(),
-                request.capacity());
+                request.capacity(),
+                request.startTime());
         return WorkshopResponse.from(workshopRepository.save(workshop));
     }
 
@@ -36,7 +42,13 @@ public class WorkshopService {
     public WorkshopResponse findById(long id) {
         return workshopRepository.findById(id)
                 .map(WorkshopResponse::from)
-                .orElse(null);
+                .orElseThrow(() -> new WorkshopNotFoundException(id));
+    }
+
+    public int getAvailableSeats(Long workshopId) {
+        int workshopCapacity  = findById(workshopId).capacity();
+        long bookingCount = bookingRepository.countByWorkshop_Id(workshopId);
+        return (int) (workshopCapacity - bookingCount);
     }
 
     // Returns a list of workshops matching category, ordered by title Ascending in WorkshopResponse format.
@@ -57,7 +69,8 @@ public class WorkshopService {
                 request.category(),
                 request.presenter(),
                 request.durationMinutes(),
-                request.capacity());
+                request.capacity(),
+                request.startTime());
         return WorkshopResponse.from(workshop);
     }
 
