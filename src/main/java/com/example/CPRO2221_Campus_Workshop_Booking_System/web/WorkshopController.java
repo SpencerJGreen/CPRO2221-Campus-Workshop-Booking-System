@@ -34,19 +34,10 @@ public class WorkshopController {
 //        return "redirect:/workshops";
 //    }
 
-    public class SeatsCalc {
-        public int availableSeats(long id){
-            return workshops.getAvailableSeats(id);
-        }
-    }
-
-
-
 
     @GetMapping("/workshops")
     public String list(Model model) {
-        model.addAttribute("seatsCalc", new SeatsCalc());
-        model.addAttribute("workshops", workshops.findAll());
+        model.addAttribute("workshops", workshops);
         model.addAttribute("bookings", bookings.findAll());
         System.out.println(model);
         return  "workshops/list";
@@ -55,7 +46,7 @@ public class WorkshopController {
     @GetMapping("/workshops/{id}")
     public String showWorkshopDetails(@PathVariable("id") Long id, Model model) {
         model.addAttribute("workshop", workshops.findById(id));
-        model.addAttribute("seatsCalc", new SeatsCalc());
+        model.addAttribute("workshopseats", workshops);
         return "workshops/details";
     }
 }

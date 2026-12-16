@@ -18,10 +18,10 @@
         <dt>Presenter:</dt>   <dd th:text="${workshop.presenter()}">Presenter</dd>
         <dt>Starts:</dt>   <dd th:text="${workshop.startTime()}">Starts</dd>
         <dt>Duration:</dt>   <dd th:text="${workshop.durationMinutes()}">Category</dd>
-        <dt>Seats Left:</dt>   <dd th:text="${seatsCalc.availableSeats(workshop.id())}">Category</dd>
+        <dt>Seats Left:</dt>   <dd th:text="${workshopseats.getAvailableSeats(workshop.id())}">Category</dd>
     </dl>
 
-    <div th:if="${seatsCalc.availableSeats(workshop.id()) > 0 }">
+    <div th:if="${workshopseats.getAvailableSeats(workshop.id()) > 0 }">
         <form th:action="@{/workshops/{id}/book(id=${workshop.id()})}" method="post">
             <button type="submit" class="btn btn-green">Book a seat</button>
         </form>
