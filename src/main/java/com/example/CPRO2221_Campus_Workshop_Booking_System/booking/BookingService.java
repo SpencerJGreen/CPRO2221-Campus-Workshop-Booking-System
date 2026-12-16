@@ -56,4 +56,16 @@ public class BookingService {
         return bookingRepository.save(booking);
     }
 
+    @Transactional
+    public boolean cancelBooking(Long bookingId, Long appUserId) {
+        Booking booking = bookingRepository.findByIdAndAppUser_Id(bookingId, appUserId)
+                .orElseThrow(() -> new BookingNotFoundException(bookingId));
+
+        bookingRepository.deleteById(bookingId);
+        return true;
+    }
+
+    public List<Booking> getBookingsForAppUser(Long appUserId) {
+        return bookingRepository.FindByAppUser_Id_OrderByBookedAtDescIdDesc(appUserId);
+    }
 }
