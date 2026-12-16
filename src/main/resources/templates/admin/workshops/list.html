@@ -1,10 +1,53 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head(Admin workshops)}"></head>
+<head th:replace="~{fragments/layout :: head('Manage workshops')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
-    <h1>Admin workshops Test</h1>
+    <div>
+        <h1>Manage workshops</h1>
+        <p th:if="${workshops.isEmpty()}">The workshop catalogue is empty.</p>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Starts</th>
+                <th>Capacity</th>
+                <th>Booked</th>
+                <th>Seats left</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="workshop : ${workshops}">
+                <td th:text="${workshop.title}"></td>
+                <td th:text="${workshop.start_date}"></td>
+                <td th:text="${workshop.capacity}"></td>
+                <!--
+                (need a way to bridge bookings from a workshop)
+                <td th:text="${???}"></td> (workshop's bookings)
+                <td th:text="${}"></td> (workshop's remaining seats)
+                (placeholders to align the table below)
+                -->
+                <td>Bookings placeholder</td>
+                <td>Remaining seats placeholder</td>
+                <td>
+                    <div>
+                        <a th:ref="@{/admin/workshops/{id}/edit(id=${workshop.id})}">Edit</a>
+                        <!--
+                        (need a way to bridge bookings from a workshop)
+                        <a th:ref="@{/admin/workshops/{id}/registrations(id=${???})}">Registrations</a> (view all workshop bookings)
+                        -->
+                        <form th:action="@{/admin/workshops/{id}/delete(id=${workshop.id})}" method="post"
+                            onsubmit="return confirm('Remove this workshop from the catalogue?')">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </main>
 </body>
 </html>

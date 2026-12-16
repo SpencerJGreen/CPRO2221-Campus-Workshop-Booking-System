@@ -14,7 +14,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(authorize -> authorize
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers("/css/**").permitAll() // Will change page permissions after templates are finished
+                .requestMatchers("/css/**").permitAll()
                 .requestMatchers( "/","/login","/signup","/error/**").permitAll()
                 .requestMatchers("/bookings/**", "/workshops/**").hasRole("STUDENT")
                 .requestMatchers("/admin/**").hasRole("ADMIN")
