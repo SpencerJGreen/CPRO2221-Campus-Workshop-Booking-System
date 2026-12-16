@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <head th:replace="~{fragments/layout :: head(Workshops)}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navigation}"></header>
+<main>
+    <p><a th:href="@{/workshops}">&larr; Back to workshop list</a></p>
+
+    <h1 th:text="${workshop.title()}">Workshop Title</h1>
+    <dl>
+        <dt>Category:</dt>   <dd th:text="${workshop.category()}">Category</dd>
+        <dt>Presenter:</dt>   <dd th:text="${workshop.presenter()}">Presenter</dd>
+        <dt>Starts:</dt>   <dd th:text="${workshop.startTime()}">Starts</dd>
+        <dt>Duration:</dt>   <dd th:text="${workshop.durationMinutes()}">Category</dd>
+        <dt>Seats Left:</dt>   <dd th:text="${seatsCalc.availableSeats(workshop.id())}">Category</dd>
+    </dl>
+
+</main>
+</body>
+</html>

@@ -14,14 +14,20 @@
                 <th>Presenter</th>
                 <th>Starts</th>
                 <th>Length</th>
+                <th>Seats Left</th>
+                <th>test</th>
             </tr>
         </thead>
         <tbody th:each="workshop : ${workshops}">
-            <td th:text="${workshop.title}"></td>
-            <td th:text="${workshop.category}"></td>
-            <td th:text="${workshop.presenter}"></td>
-            <td th:text="${workshop.startTime}"></td>
-            <td th:text="${workshop.durationMinutes}"></td>
+            <tr>
+                <td th:text="${workshop.title}"></td>
+                <td th:text="${workshop.category}"></td>
+                <td th:text="${workshop.presenter}"></td>
+                <td th:text="${workshop.startTime}"></td>
+                <td th:text="${workshop.durationMinutes}"></td>
+                <td th:text="${seatsCalc.availableSeats(workshop.id)}"></td>
+                <td><a th:href="@{/workshops/{id}(id=${workshop.id})}">Details</a></td>
+            </tr>
         </tbody>
     </table>
     <p th:if="${#lists.isEmpty(workshops)}">No workshops found.</p>
