@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head(Admin registrations)}"></head>
+<head th:replace="~{fragments/layout :: head(Workshop registrations)}"></head>
 <body>
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
-    <h1>Admin registrations Test</h1>
+    <a th:href="@{/admin/workshops}">Back to workshops</a>
+    <h1 th:text="">Workshop registrations</h1>
 </main>
 </body>
 </html>
