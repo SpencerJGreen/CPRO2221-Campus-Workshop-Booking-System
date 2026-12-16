@@ -77,8 +77,12 @@ public class WorkshopService {
     //Deletes a workshop by ID, returns null false if the workshop did not exist.
     @Transactional
     public boolean delete(long id) {
-        if (!workshopRepository.existsById(id)) {
-            return false;
+//        if (!workshopRepository.existsById(id)) {
+//            return false;
+//        }
+        if (bookingRepository.existsByWorkshop_Id(id)) {
+            throw new WorkshopRuleException("\"" + findById(id).title()
+                    + "\" has booking history, so it stays in the list.");
         }
         workshopRepository.deleteById(id);
         return true;

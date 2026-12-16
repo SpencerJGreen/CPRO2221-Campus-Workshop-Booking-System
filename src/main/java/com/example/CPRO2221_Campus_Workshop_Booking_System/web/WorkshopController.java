@@ -46,7 +46,6 @@ public class WorkshopController {
     @GetMapping("/workshops")
     public String list(Model model) {
         model.addAttribute("seatsCalc", new SeatsCalc());
-//        model.addAttribute("test", new workshops());
         model.addAttribute("workshops", workshops.findAll());
         model.addAttribute("bookings", bookings.findAll());
         System.out.println(model);
