@@ -3,14 +3,12 @@ package com.example.CPRO2221_Campus_Workshop_Booking_System.booking;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.Workshop;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.WorkshopNotFoundException;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.WorkshopRepository;
-import com.example.CPRO2221_Campus_Workshop_Booking_System.WorkshopResponse;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.user.AppUser;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.user.AppUserRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -66,6 +64,6 @@ public class BookingService {
     }
 
     public List<Booking> getBookingsForAppUser(Long appUserId) {
-        return bookingRepository.FindByAppUser_Id_OrderByBookedAtDescIdDesc(appUserId);
+        return bookingRepository.findByAppUser_Id_OrderByBookedAtDescIdDesc(appUserId);
     }
 }

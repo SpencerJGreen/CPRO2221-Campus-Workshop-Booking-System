@@ -21,5 +21,5 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     Optional<Booking> findByIdAndAppUser_Id(Long id, Long appUserId);
 
     @EntityGraph(attributePaths = "workshop")
-    List<Booking> FindByAppUser_Id_OrderByBookedAtDescIdDesc(Long appUserId);
+    List<Booking> findByAppUser_Id_OrderByBookedAtDescIdDesc(Long appUserId);
 }
