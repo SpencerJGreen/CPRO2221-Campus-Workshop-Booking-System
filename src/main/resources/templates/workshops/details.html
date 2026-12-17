@@ -17,14 +17,27 @@
         <dt>Category:</dt>   <dd th:text="${workshop.category()}">Category</dd>
         <dt>Presenter:</dt>   <dd th:text="${workshop.presenter()}">Presenter</dd>
         <dt>Starts:</dt>   <dd th:text="${workshop.startTime()}">Starts</dd>
-        <dt>Duration:</dt>   <dd th:text="${workshop.durationMinutes()}">Category</dd>
-        <dt>Seats Left:</dt>   <dd th:text="${workshopseats.getAvailableSeats(workshop.id())}">Category</dd>
+        <dt>Duration:</dt>   <dd th:text="${workshop.durationMinutes()}">Duration</dd>
+        <dt>Capacity:</dt><dd th:text="${workshop.capacity()}">Capacity</dd>
+        <dt>Seats Left:</dt>   <dd th:text="${seats}">Category</dd>
     </dl>
 
-    <div th:if="${workshopseats.getAvailableSeats(workshop.id()) > 0 }">
+    <div th:if="${seats > 0 and !alreadyBooked and !workshop.startTime().isBefore(today)}">
+        <h3>Open</h3>
         <form th:action="@{/workshops/{id}/book(id=${workshop.id()})}" method="post">
             <button type="submit">Book a seat</button>
         </form>
+    </div>
+    <div th:if="${seats == 0 and !alreadyBooked and !workshop.startTime().isBefore(today)}">
+        <h3>Full</h3>
+        <p>This workshop is full.</p>
+    </div>
+    <div th:if="${alreadyBooked}">
+        <h3>Already Booked</h3>
+    </div>
+    <div th:if="${workshop.startTime().isBefore(today) and !alreadyBooked}">
+        <h3>Started</h3>
+        <p>Booking closed. This workshop has started.</p>
     </div>
 </main>
 </body>
