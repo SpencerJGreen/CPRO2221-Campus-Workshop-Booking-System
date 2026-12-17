@@ -22,4 +22,12 @@ public class CurrentAppUser {
                 .map(AppUser::getId)
                 .orElseThrow(() -> new IllegalStateException("No member for " + email));
     }
+
+    // Finds the current user's username
+    public String name(Authentication authentication) {
+        String email = authentication.getName();
+        return appUserRepository.findByEmailIgnoreCase(email)
+                .map(AppUser::getFullName)
+                .orElseThrow(() -> new IllegalStateException("No member for " + email));
+    }
 }

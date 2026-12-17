@@ -5,8 +5,14 @@
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
     <div>
-        <h1>Manage workshops</h1>
-        <p th:if="${workshops.isEmpty()}">The workshop catalogue is empty.</p>
+        <div>
+            <h1>Manage workshops</h1>
+            <form th:action="@{/admin/workshops/add}" method="get">
+                <button type="submit">Add workshop</button>
+            </form>
+            <div th:replace="~{fragments/layout :: message}"></div>
+        </div>
+        <p th:if="${#lists.isEmpty(workshops)}">The workshop catalogue is empty.</p>
     </div>
     <table>
         <thead>
@@ -20,25 +26,17 @@
             </tr>
         </thead>
         <tbody>
-            <tr th:each="workshop : ${workshops}">
+            <tr th:each="workshop : ${workshops.findAll()}">
                 <td th:text="${workshop.title}"></td>
-                <td th:text="${workshop.start_date}"></td>
+                <!-- Temporal date formatting: https://gist.github.com/romach/337a788b5303454e08811b80767f55f1 -->
+                <td th:text="${#temporals.format(workshop.startTime, 'MMM dd, yyyy HH:mm')}"></td>
                 <td th:text="${workshop.capacity}"></td>
-                <!--
-                (need a way to bridge bookings from a workshop)
-                <td th:text="${???}"></td> (workshop's bookings)
-                <td th:text="${}"></td> (workshop's remaining seats)
-                (placeholders to align the table below)
-                -->
-                <td>Bookings placeholder</td>
-                <td>Remaining seats placeholder</td>
+                <td th:text="${workshop.capacity - workshops.getAvailableSeats(workshop.id)}"></td>
+                <td th:text="${workshops.getAvailableSeats(workshop.id)}"></td>
                 <td>
                     <div>
-                        <a th:ref="@{/admin/workshops/{id}/edit(id=${workshop.id})}">Edit</a>
-                        <!--
-                        (need a way to bridge bookings from a workshop)
-                        <a th:ref="@{/admin/workshops/{id}/registrations(id=${???})}">Registrations</a> (view all workshop bookings)
-                        -->
+                        <a th:href="@{/admin/workshops/{id}/edit(id=${workshop.id})}">Edit</a>
+                        <a th:href="@{/admin/workshops/{id}/registrations(id=${workshop.id})}">Registrations</a>
                         <form th:action="@{/admin/workshops/{id}/delete(id=${workshop.id})}" method="post"
                             onsubmit="return confirm('Remove this workshop from the catalogue?')">
                             <button type="submit">Delete</button>

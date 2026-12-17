@@ -19,6 +19,7 @@ public class WorkshopController {
         this.service = service;
     }
 
+    /*
     // Posts a new workshop
     @PostMapping
     public ResponseEntity<WorkshopResponse> addWorkshop(@RequestBody WorkshopRequest request) {
@@ -28,6 +29,7 @@ public class WorkshopController {
         // Returns 201; Record created
         return ResponseEntity.status(HttpStatus.CREATED).body(savedWorkshop);
     }
+    */
 
     // Gets all workshops, or gets workshops by category
     @GetMapping
@@ -58,6 +60,7 @@ public class WorkshopController {
         return  ResponseEntity.ok(workshop);
     }
 
+    /*
     // Puts updated workshop by Id
     @PutMapping("/{id}")
     public ResponseEntity<WorkshopResponse> updateWorkshop(@PathVariable long id,
@@ -74,6 +77,8 @@ public class WorkshopController {
         // Returns 200; Record updated
         return ResponseEntity.ok(updatedWorkshop);
     }
+    */
+
 
     // Deletes a record by Id
     @DeleteMapping("/{id}")

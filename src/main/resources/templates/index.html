@@ -4,7 +4,24 @@
 <body>
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
-    <h1>Home Test</h1>
+    <h1>Campus Workshops</h1>
+    <p>Book seats in carrer, technical and student-development workshops.</p>
+
+    <div th:unless="${loggedIn}">
+        <a th:href="@{/login}">
+            <button type="button">Log in</button>
+        </a>
+
+        <form th:action="@{/signup}" method="get">
+            <button type="submit">Sign up</button>
+        </form>
+    </div>
+
+    <div th:if="${loggedIn}">
+        <form th:action="@{logout}" method="post">
+            <button type="submit">Log out</button>
+        </form>
+    </div>
 </main>
 </body>
 </html>

@@ -4,7 +4,6 @@ import com.example.CPRO2221_Campus_Workshop_Booking_System.Workshop;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.user.AppUser;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -37,7 +36,7 @@ public class Booking {
         return id;
     }
 
-    public AppUser getAppuser() {
+    public AppUser getAppUser() {
         return appUser;
     }
 

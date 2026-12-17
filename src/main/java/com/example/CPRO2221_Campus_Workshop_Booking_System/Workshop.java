@@ -3,6 +3,7 @@ package com.example.CPRO2221_Campus_Workshop_Booking_System;
 import jakarta.persistence.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import java.time.LocalDateTime;
 import java.util.Date;
 
 // Declaring class as an entity and specifying a database table to map to this entity.
@@ -31,12 +32,13 @@ public class Workshop {
     private Integer capacity;
 
     @Column(name = "start_time", nullable = false)
-    private Date startTime;
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    private LocalDateTime startTime;
 
 //    protected class so only Hibernate can build and fill the fields in an empty object.
     protected Workshop() { }
 
-    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity, Date startTime) {
+    public Workshop(String title, String category, String presenter, Integer durationMinutes, Integer capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
@@ -45,7 +47,7 @@ public class Workshop {
         this.startTime = startTime;
     }
 
-    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity, Date StartTime) {
+    public void changeDetails(String title, String category, String presenter, Integer durationMinutes, Integer capacity, LocalDateTime startTime) {
         this.title = title;
         this.category = category;
         this.presenter = presenter;
@@ -78,7 +80,7 @@ public class Workshop {
         return capacity;
     }
 
-    public Date getStartTime() {return startTime; }
+    public LocalDateTime getStartTime() {return startTime; }
 
 }
 
