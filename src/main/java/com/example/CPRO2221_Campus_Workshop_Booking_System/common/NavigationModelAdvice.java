@@ -28,7 +28,7 @@ public class NavigationModelAdvice {
 
     @ModelAttribute("currentStudent")
     public String currentStudent(Authentication authentication) {
-        return currentAppUser.name(authentication);
+        return authentication != null ? currentAppUser.name(authentication) : null;
     }
 
 }
