@@ -51,5 +51,6 @@ hs_err_pid*
 replay_pid*
 ### VS Code ###
 .vscode/
+src/main/resources/application.properties
 .DS_Store
 target/classes/application.properties
