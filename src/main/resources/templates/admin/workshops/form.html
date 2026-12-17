@@ -5,31 +5,43 @@
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
     <h1 th:text="${workshopId == null ? 'Add workshop' : 'Edit workshop'}">Workshop form</h1>
-    <form th:action="${workshopId == null ? @{/admin/workshops} : @{/admin/workshops/{id}(id=${workshopId})}"
+    <form th:action="${workshopId == null} ? @{/admin/workshops} : @{/admin/workshops/{id}(id=${workshopId})}"
         th:object="${workshopForm}" method="post">
-        <label for="title">Title</label>
-        <input id="title" th:field="*{title}" maxlength="100" required>
-        <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        <div>
+            <label for="title">Title</label>
+            <input id="title" th:field="*{title}" maxlength="100" required>
+            <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        </div>
 
-        <label for="category">Category</label>
-        <input id="category" th:field="*{title}" maxlength="40" required>
-        <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        <div>
+            <label for="category">Category</label>
+            <input id="category" th:field="*{category}" maxlength="40" required>
+            <p th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+        </div>
 
-        <label for="presenter">Presenter</label>
-        <input id="presenter" th:field="*{presenter}" maxlength="100" required>
-        <p th:if="${#fields.hasErrors('presenter')}" th:errors="*{presenter}"></p>
+        <div>
+            <label for="presenter">Presenter</label>
+            <input id="presenter" th:field="*{presenter}" maxlength="100" required>
+            <p th:if="${#fields.hasErrors('presenter')}" th:errors="*{presenter}"></p>
+        </div>
 
-        <label for="startTime">Start time</label>
-        <input id="startTime" th:field="*{startTime}" required>
-        <p th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></p>
+        <div>
+            <label for="startTime">Start time</label>
+            <input id="startTime" th:field="*{startTime}" type="datetime-local" required>
+            <p th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></p>
+        </div>
 
-        <label for="durationMinutes">Duration (minutes)</label>
-        <input id="durationMinutes" th:field="*{durationMinutes}" min="15" max="480" required>
-        <p th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}"></p>
+        <div>
+            <label for="durationMinutes">Duration (minutes)</label>
+            <input id="durationMinutes" th:field="*{durationMinutes}" min="15" max="480" required>
+            <p th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}"></p>
+        </div>
 
-        <label for="capacity">Capacity</label>
-        <input id="capacity" th:field="*{capacity}" min="1" max="500" required>
-        <p th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></p>
+        <div>
+            <label for="capacity">Capacity</label>
+            <input id="capacity" th:field="*{capacity}" min="1" max="500" required>
+            <p th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></p>
+        </div>
 
         <div>
             <button type="submit" th:text="${workshopId == null ? 'Add workshop' : 'Save changes'}">Save workshop</button>

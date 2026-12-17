@@ -66,4 +66,8 @@ public class BookingService {
     public List<Booking> getBookingsForAppUser(Long appUserId) {
         return bookingRepository.findByAppUser_Id_OrderByBookedAtDescIdDesc(appUserId);
     }
+
+    public List<Booking> getAllBookingsByWorkshop(Long workshopId) {
+        return bookingRepository.findByWorkshop_Id_OrderByBookedAtDescIdDesc(workshopId);
+    }
 }

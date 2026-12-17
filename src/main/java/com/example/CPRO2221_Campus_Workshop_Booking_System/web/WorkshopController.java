@@ -28,11 +28,6 @@ public class WorkshopController {
         this.bookings = bookings;
         this.bookingRepository = bookingRepository;
     }
-    // Default page as workshop list
-//    @GetMapping("/")
-//    public String home() {
-//        return "redirect:/workshops";
-//    }
 
 
     @GetMapping("/workshops")

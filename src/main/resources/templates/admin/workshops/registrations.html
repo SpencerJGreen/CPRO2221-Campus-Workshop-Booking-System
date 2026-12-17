@@ -1,11 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head(Workshop registrations)}"></head>
+<head th:replace="~{fragments/layout :: head('Workshop registrations')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: navigation}"></header>
 <main>
     <a th:href="@{/admin/workshops}">Back to workshops</a>
-    <h1 th:text="">Workshop registrations</h1>
+    <h1 th:text="${'Registrations: ' + workshop.title}">Workshop registrations</h1>
+    <p th:text="${'Something'}"></p>
+    <p th:if="${registrations.isEmpty()}">No students have booked this workshop yet.</p>
+    <table th:unless="${registrations.isEmpty()}">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Email</th>
+                <th>Booked on</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="registration : ${registrations}">
+                <td th:text="${registration.appUser.fullName}"></td>
+                <td th:text="${registration.appUser.email}"></td>
+                <td th:text="${#temporals.format(registration.bookedAt, 'MMM dd, yyyy HH:mm')}"></td>
+            </tr>
+        </tbody>
+    </table>
 </main>
 </body>
 </html>

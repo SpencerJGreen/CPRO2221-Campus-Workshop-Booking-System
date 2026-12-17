@@ -1,8 +1,6 @@
 package com.example.CPRO2221_Campus_Workshop_Booking_System;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
@@ -21,16 +19,32 @@ public class WorkshopForm {
     private String presenter;
 
     @NotNull
-    @Size(min = 15, max = 480)
+    @Min(15)
+    @Max(480)
     private Integer durationMinutes;
 
     @NotNull
-    @Size(min = 1, max = 500)
+    @Min(1)
+    @Max(500)
     private Integer capacity;
 
+    // DateTime format: https://stackoverflow.com/questions/59688532/proper-thymeleaf-input-form-to-store-localdatetime
     @NotNull
-    @DateTimeFormat
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime startTime;
+
+    public WorkshopForm() {
+
+    }
+
+    public WorkshopForm(String title, String category, String presenter, Integer durationMinutes, Integer capacity, LocalDateTime startTime) {
+        this.title = title;
+        this.category = category;
+        this.presenter = presenter;
+        this.durationMinutes = durationMinutes;
+        this.capacity = capacity;
+        this.startTime = startTime;
+    }
 
     public String getTitle() {
         return title;
