@@ -21,12 +21,12 @@
             <td th:text="${booking.workshop.startTime}">2026-01-01</td>
             <td th:text="${booking.bookedAt}">2026-01-15</td>
             <td>
-                <form th:if="${booking.workshop.startTime.isAfter(today)}"
+                <form th:if="${booking.workshop.startTime.after(today)}"
                       th:action="@{/bookings/{id}/cancel(id=${booking.id})}"
                       method="post">
                     <button type="submit">Cancel</button>
                 </form>
-                <form th:if="${booking.workshop.startTime.isBefore(today)}">
+                <form th:if="${booking.workshop.startTime.before(today)}">
                     <button disabled>Started</button>
                 </form>
             </td>

@@ -33,16 +33,6 @@ public class BookingService {
                 .toList();
     }
 
-    public boolean alreadyBookedIt(Long workshopId, Long appUserId)
-    {
-        if(bookingRepository
-                .existsByWorkshop_IdAndAppUser_Id(workshopId, appUserId)){
-            return true;
-        }else{
-            return false;
-        }
-    }
-
     @Transactional
     public Booking bookWorkshop(Long workshopId, Long appUserId) {
         Workshop workshop = workshopRepository.findById(workshopId)
@@ -76,8 +66,6 @@ public class BookingService {
     public List<Booking> getBookingsForAppUser(Long appUserId) {
         return bookingRepository.findByAppUser_Id_OrderByBookedAtDescIdDesc(appUserId);
     }
-
-
 
     public List<Booking> getAllBookingsByWorkshop(Long workshopId) {
         return bookingRepository.findByWorkshop_Id_OrderByBookedAtDescIdDesc(workshopId);

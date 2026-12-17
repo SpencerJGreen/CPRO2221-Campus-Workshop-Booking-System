@@ -6,30 +6,29 @@ import com.example.CPRO2221_Campus_Workshop_Booking_System.WorkshopResponse;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.WorkshopService;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.booking.BookingRepository;
 import com.example.CPRO2221_Campus_Workshop_Booking_System.booking.BookingService;
-import com.example.CPRO2221_Campus_Workshop_Booking_System.security.CurrentAppUser;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 
-import java.time.LocalDateTime;
-
+import java.util.List;
 
 @Controller
 public class WorkshopController {
     private final WorkshopService workshops;
     private final BookingService bookings;
-    private final CurrentAppUser currentAppUser;
+    private final WorkshopRepository workshopRepository;
+    private final BookingRepository bookingRepository;
 
     // Inject service into the controller
-    public WorkshopController(WorkshopService workshops, BookingService bookings, CurrentAppUser currentAppUser) {
+    public WorkshopController(WorkshopService workshops, WorkshopRepository workshopRepository, BookingService bookings, BookingRepository bookingRepository) {
         this.workshops = workshops;
+        this.workshopRepository = workshopRepository;
         this.bookings = bookings;
-        this.currentAppUser = currentAppUser;
+        this.bookingRepository = bookingRepository;
     }
-//    local date time of today for checking if the workshop has started.
-    LocalDateTime today = LocalDateTime.now();
+
 
     @GetMapping("/workshops")
     public String list(Model model) {
@@ -39,15 +38,10 @@ public class WorkshopController {
         return  "workshops/list";
     }
 
-
     @GetMapping("/workshops/{id}")
-    public String showWorkshopDetails(@PathVariable("id") Long id,
-                                      Authentication authentication,
-                                      Model model) {
-        model.addAttribute("today", today);
+    public String showWorkshopDetails(@PathVariable("id") Long id, Model model) {
         model.addAttribute("workshop", workshops.findById(id));
-        model.addAttribute("seats", workshops.getAvailableSeats(id));
-        model.addAttribute("alreadyBooked", bookings.alreadyBookedIt(id, currentAppUser.id(authentication)));
+        model.addAttribute("workshopseats", workshops);
         return "workshops/details";
     }
 }

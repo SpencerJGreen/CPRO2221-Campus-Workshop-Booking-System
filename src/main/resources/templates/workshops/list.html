@@ -15,7 +15,7 @@
                 <th>Starts</th>
                 <th>Length</th>
                 <th>Seats Left</th>
-                <th></th>
+                <th>test</th>
             </tr>
         </thead>
         <tbody th:each="workshop : ${workshops.findAll()}">
@@ -25,8 +25,7 @@
                 <td th:text="${workshop.presenter}"></td>
                 <td th:text="${workshop.startTime}"></td>
                 <td th:text="${workshop.durationMinutes}"></td>
-                <td th:if="${workshops.getAvailableSeats(workshop.id) > 0}" th:text="${workshops.getAvailableSeats(workshop.id)}"></td>
-                <td th:if="${workshops.getAvailableSeats(workshop.id) <= 0}" th:text="Full"></td>
+                <td th:text="${workshops.getAvailableSeats(workshop.id)}"></td>
                 <td><a th:href="@{/workshops/{id}(id=${workshop.id})}">Details</a></td>
             </tr>
         </tbody>

@@ -21,12 +21,12 @@
 
         <a th:if="${loggedIn}" th:unless="${admin}" sec:authorize="hasRole('STUDENT')" th:href="@{/workshops}">Workshops</a>
         <a th:if="${loggedIn}" th:unless="${admin}" sec:authorize="hasRole('STUDENT')" th:href="@{/bookings}">My bookings</a>
-        <strong th:if="${loggedIn}" th:unless="${admin}" th:text="${currentStudent}">Username</strong>
+        <h2 th:if="${loggedIn}" th:unless="${admin}" th:text="${currentStudent}">Username</h2>
 
         <a th:if="${admin}" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/workshops}">Manage bookings</a>
-        <strong th:if="${admin}" sec:authorize="hasRole('ADMIN')">Site Admin</strong>
+        <h2 th:if="${admin}" sec:authorize="hasRole('ADMIN')">Site Admin</h2>
 
-        <form style="display: inline;" th:if="${loggedIn}" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+        <form th:if="${loggedIn}" sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
             <button type="submit">Log out</button>
         </form>
     </nav>
