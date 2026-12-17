@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import java.time.LocalDateTime;
 
 @Controller
 public class BookingsController {
@@ -19,10 +20,13 @@ public class BookingsController {
         this.currentAppUser = currentAppUser;
     }
 
+    LocalDateTime today = LocalDateTime.now();
+
     @GetMapping("/bookings")
     public String showBookings(Authentication authentication, Model model){
         Long appUserId = currentAppUser.id(authentication);
-        model.addAttribute("Bookings", bookingService.getBookingsForAppUser(appUserId));
+        model.addAttribute("bookings", bookingService.getBookingsForAppUser(appUserId));
+        model.addAttribute("today", today);
         return "bookings/list";
     }
 

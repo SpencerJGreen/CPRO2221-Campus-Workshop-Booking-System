@@ -7,9 +7,9 @@
 <main>
     <p><a th:href="@{/workshops}">&larr; Back to workshop list</a></p>
 
-    <p class="flash" th:if="${message}" th:text="${message}">Done.</p>
+    <p th:if="${message}" th:text="${message}">Done.</p>
 
-    <p class="flash flash-error" th:if="${errorMessage}"
+    <p th:if="${errorMessage}"
        th:text="${errorMessage}">Problem.</p>
 
     <h1 th:text="${workshop.title()}">Workshop Title</h1>
@@ -23,7 +23,7 @@
 
     <div th:if="${workshopseats.getAvailableSeats(workshop.id()) > 0 }">
         <form th:action="@{/workshops/{id}/book(id=${workshop.id()})}" method="post">
-            <button type="submit" class="btn btn-green">Book a seat</button>
+            <button type="submit">Book a seat</button>
         </form>
     </div>
 </main>
